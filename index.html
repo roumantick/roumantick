@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星食旅圖｜十二星座美食旅遊指南</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f4f7f6;
+        }
+
+        /* 頁頭大圖風格 */
+        header {
+            background: linear-gradient(135deg, rgba(26, 42, 108, 0.85), rgba(178, 31, 31, 0.85)), 
+                        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem 5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            opacity: 0.95;
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        /* 主要內容區 */
+        main {
+            max-width: 850px;
+            margin: -2.5rem auto 3rem;
+            padding: 0 1rem;
+        }
+
+        /* 卡片共用樣式 */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+        }
+
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            max-width: 320px;
+            padding: 0.85rem 1.2rem;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            background-color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            border-color: #b21f1f;
+            box-shadow: 0 0 0 3px rgba(178, 31, 31, 0.15);
+        }
+
+        /* 結果卡片區塊 */
+        .result-box {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .result-header {
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .result-header h2 {
+            font-size: 1.8rem;
+            color: #1a2a6c;
+        }
+
+        .element-badge {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* 圖片輪播與圖文模組 */
+        .hero-image-container {
+            width: 100%;
+            height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-container img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 內容細節 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        @media (min-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .info-section.full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .info-section {
+            background-color: #f8fafc;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-left: 4px solid #b21f1f;
+        }
+
+        .info-section h3 {
+            color: #b21f1f;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .info-section p {
+            color: #4a5568;
+            font-size: 0.98rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ 星食旅圖</h1>
+        <p>探索星星指引的旅程與舌尖美食秘境</p>
+    </header>
+
+    <main>
+        <!-- 星座選擇區 -->
+        <section class="card">
+            <div class="selector-group">
+                <label for="zodiacSelect">🔮 選擇你的星座尋找專屬靈魂旅程：</label>
+                <select id="zodiacSelect">
+                    <option value="" disabled selected>-- 請選擇星座 --</option>
+                    <option value="aries">♈ 牡羊座 (Aries)</option>
+                    <option value="taurus">♉ 金牛座 (Taurus)</option>
+                    <option value="gemini">♊ 雙子座 (Gemini)</option>
+                    <option value="cancer">♋ 巨蟹座 (Cancer)</option>
+                    <option value="leo">♌ 獅子座 (Leo)</option>
+                    <option value="virgo">♍ 處女座 (Virgo)</option>
+                    <option value="libra">♎ 天秤座 (Libra)</option>
+                    <option value="scorpio">♏ 天蠍座 (Scorpio)</option>
+                    <option value="sagittarius">♐ 射手座 (Sagittarius)</option>
+                    <option value="capricorn">♑ 摩羯座 (Capricorn)</option>
+                    <option value="aquarius">♒ 水瓶座 (Aquarius)</option>
+                    <option value="pisces">♓ 雙魚座 (Pisces)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 結果顯示區 -->
+        <section class="card result-box" id="resultCard">
+            <div class="result-header">
+                <h2 id="zodiacName">星座名稱</h2>
+                <span class="element-badge" id="elementBadge">屬性</span>
+            </div>
+
+            <!-- 主題實景圖片區 -->
+            <div class="hero-image-container">
+                <img id="zodiacImg" src="" alt="旅遊美食主題圖">
+            </div>
+
+            <!-- 詳細資訊網格 -->
+            <div class="info-grid">
+                <div class="info-section">
+                    <h3>✈️ 靈魂旅遊地點</h3>
+                    <p id="travelDestination">推薦地點載入中...</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>🍽️ 命定美食推薦</h3>
+                    <p id="foodRecommendation">推薦美食載入中...</p>
+                </div>
+
+                <div class="info-section full-width">
+                    <h3>💡 旅途開運與地雷指南</h3>
+                    <p id="travelTip">秘訣載入中...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 星食旅圖 Zodiac Food & Travel. Designed with HTML/CSS/JS.</p>
+    </footer>
+
+    <script>
+        // 十二星座豐富資料庫（含對應動態圖片）
+        const zodiacData = {
+            aries: {
+                name: "♈ 牡羊座",
+                element: "🔥 火象星座",
+                img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+                travel: "紐西蘭皇后鎮、花蓮太魯閣。衝勁十足的你適合充滿戶外冒險與極限體驗的自然景緻。",
+                food: "美式炙燒大牛排、極辣川味麻辣鍋。需要味道鮮明、能熱情大口享用的豪邁美食！",
+                tip: "開運秘訣：行程別排太滿，留點體力體驗極限運動。避雷：切忌去需要排隊超過2小時的靜態名店。"
+            },
+            taurus: {
+                name: "♉ 金牛座",
+                element: "🌱 土象星座",
+                img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80",
+                travel: "日本京都、台南古都。重視質感與歷史底蘊，適合悠閒漫步、充滿古典氣息的慢活城市。",
+                food: "無菜單米其林日料、在地百年傳承老店。講究食材原味、CP 值與極致精緻度。",
+                tip: "開運秘訣：把預算花在刀口上，挑選一兩家頂級餐廳絕對能讓你幸福感爆棚。"
+            },
+            gemini: {
+                name: "♊ 雙子座",
+                element: "🌬️ 風象星座",
+                img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80",
+                travel: "泰國曼谷、香港。充滿變化、夜生活豐富且多國文化交織的繁華大都市。",
+                food: "夜市創意小吃、異國特色餐酒館。一次能吃到多種多元口味的散步美食最對味。",
+                tip: "開運秘訣：下載最新旅遊 App，隨時捕捉快閃景點。避雷：避免去只有單一景點的偏遠離島。"
+            },
+            cancer: {
+                name: "♋ 巨蟹座",
+                element: "💧 水象星座",
+                img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                travel: "宜蘭包棟海景民宿、沖繩。需要安全感與放鬆感，適合跟家人好友溫馨度假。",
+                food: "溫馨家常老店、慢燉砂鍋粥、私房海鮮料理。帶有溫度、回憶與故事感的美食。",
+                tip: "開運秘訣：找一家海景民宿，買好在地新鮮食材自己煮一頓溫馨晚餐。"
+            },
+            leo: {
+                name: "♌ 獅子座",
+                element: "🔥 火象星座",
+                img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80",
+                travel: "法國巴黎、杜拜。氣派高雅、充滿華麗建築與高質感打卡亮點的世界級大都市。",
+                food: "高級海鮮塔、法式雙人下午茶、高空景觀餐廳饗宴。視覺效果必須滿分！",
+                tip: "開運秘訣：記得提前預約視野最好的景觀座位，拍出巨星感的旅行大片。"
+            },
+            virgo: {
+                name: "♍ 處女座",
+                element: "🌱 土象星座",
+                img: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80",
+                travel: "瑞士、日本東京。追求秩序與極致品質，大自然的壯麗與都市的精準秩序最合你意。",
+                food: "日式精緻懷石料理、法式手作甜點。要求環境衛生潔淨與擺盤極致細節。",
+                tip: "開運秘訣：做精準的行前 Excel 規劃會讓你心安，但也記得留 10% 彈性給意外驚喜。"
+            },
+            libra: {
+                name: "♎ 天秤座",
+                element: "🌬️ 風象星座",
+                img: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80",
+                travel: "義大利威尼斯、韓國首爾。充滿美學氣息、時尚店家與藝術畫廊雲集的浪漫城市。",
+                food: "韓系高顏值咖啡廳甜點、美式網美早午餐。味覺重要，但拍照好看的「美感」更關鍵。",
+                tip: "開運秘訣：帶上精緻穿搭，旅行每一幕都要拍得像偶像劇劇照！"
+            },
+            scorpio: {
+                name: "♏ 天蠍座",
+                element: "💧 水象星座",
+                img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+                travel: "埃及、台灣蘭嶼秘境。帶有一絲神秘色彩、能深度探險或完全避開人群之處。",
+                food: "地中海神秘香料料理、深夜隱密酒吧（Speakeasy）、極致黑巧克力專賣店。",
+                tip: "開運秘訣：挑選遠離喧囂的私房秘境，能讓你洗滌心靈、完全沉澱。"
+            },
+            sagittarius: {
+                name: "♐ 射手座",
+                element: "🔥 火象星座",
+                img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+                travel: "冰島公路自駕、台東花東海岸。嚮往自由，熱愛寬廣大地與未知地帶的探索之旅。",
+                food: "原住民烤肉趴、露營野炊料理、各地最正宗的街頭地道小吃。不設限的味蕾冒險！",
+                tip: "開運秘訣：租一輛車，不設限地順著感覺走，最棒的風景往往在計畫之外。"
+            },
+            capricorn: {
+                name: "♑ 摩羯座",
+                element: "🌱 土象星座",
+                img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
+                travel: "英國倫敦、德國柏林。深厚歷史底蘊、建築宏偉且富含文化沉澱的典雅城市。",
+                food: "熟成乾式牛排、百年歷史經典咖啡館、極致單品手沖咖啡。注重品質與時光堆疊感。",
+                tip: "開運秘訣：安排幾間國家博物館或古蹟深度導覽，會讓你這趟旅程收穫滿滿。"
+            },
+            aquarius: {
+                name: "♒ 水瓶座",
+                element: "🌬️ 風象星座",
+                img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
+                travel: "柏林前衛藝術區、澎湖離島獨立民宿。不走尋常路的獨特風格景點。",
+                food: "分子料理、未來植物肉潮牌、前衛風格無菜單實驗餐廳。越新穎越想嘗試！",
+                tip: "開運秘訣：避開熱門觀光客景點，專心探索屬於你自己的私房私密地圖。"
+            },
+            pisces: {
+                name: "♓ 雙魚座",
+                element: "💧 水象星座",
+                img: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80",
+                travel: "希臘聖托里尼、馬爾地夫。充滿浪漫海天一色與童話色彩的夢幻島嶼。",
+                food: "夢幻粉紅系甜點、舒芙蕾鬆餅、海邊浪漫夕陽調酒與精緻海鮮輕食。",
+                tip: "開運秘訣：放慢步調，挑一本喜歡的書或聽著音樂，在海邊渡過慵懶的一整天。"
+            }
+        };
+
+        // DOM 元素抓取
+        const selectElement = document.getElementById('zodiacSelect');
+        const resultCard = document.getElementById('resultCard');
+        const zodiacName = document.getElementById('zodiacName');
+        const elementBadge = document.getElementById('elementBadge');
+        const zodiacImg = document.getElementById('zodiacImg');
+        const travelDestination = document.getElementById('travelDestination');
+        const foodRecommendation = document.getElementById('foodRecommendation');
+        const travelTip = document.getElementById('travelTip');
+
+        // 監聽選單事件
+        selectElement.addEventListener('change', (e) => {
+            const selectedKey = e.target.value;
+            const data = zodiacData[selectedKey];
+
+            if (data) {
+                zodiacName.textContent = data.name;
+                elementBadge.textContent = data.element;
+                zodiacImg.src = data.img;
+                zodiacImg.alt = data.name + '主題美食與旅遊照片';
+                travelDestination.textContent = data.travel;
+                foodRecommendation.textContent = data.food;
+                travelTip.textContent = data.tip;
+
+                resultCard.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
